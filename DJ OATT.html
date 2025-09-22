@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DJ Oatt - Banner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html, body{
+      height:100%;
+      margin:0;
+      padding:0;
+      font-family: 'Montserrat', sans-serif;
+      color:#fff;
+      background-image: url('https://i.imgur.com/k0nKk5g.jpeg');
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+
+    body::before{
+      content:''; position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.6); z-index:0; pointer-events:none;
+    }
+
+    /* Barra fixa */
+    .topbar{
+      position:fixed; top:0; left:0; width:100%; height:70px;
+      background:rgba(0,0,0,0.85);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 20px; z-index:1001;
+      backdrop-filter: blur(6px); box-shadow:0 2px 10px rgba(0,0,0,0.6);
+    }
+    .topbar .logo-small{height:100px;}
+    .topbar nav{display:flex;gap:15px;}
+    .topbar nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px;transition:background 0.3s;}
+    .topbar nav a:hover{background:rgba(255,255,255,0.15);}
+    .player{display:flex;align-items:center;gap:10px;}
+    .player audio{height:30px;}
+
+    /* Seções */
+    .section{
+      width:100%; display:flex; align-items:center; justify-content:center;
+      position:relative; margin:0; padding:0; min-height:1080px; z-index:1;
+      flex-direction:column;
+    }
+
+    .logo-container{
+      display:flex; flex-direction:row; align-items:center; justify-content:center;
+      gap:40px; flex-wrap:nowrap; margin-top:100px;
+      width:100%; max-width:1800px; z-index:1; position:relative;
+    }
+    .logo, .logo-contact{
+      animation: slideDownFade 2s ease forwards; max-width:100%; height:auto;
+    }
+    @keyframes slideDownFade {
+      0% { transform: translateY(-100%); opacity:0; }
+      100% { transform: translateY(0); opacity:1; }
+    }
+    .logo-contact{cursor:pointer; transition: transform 0.3s ease;}
+    .logo-contact:hover{transform: scale(1.05);}
+
+    /* Eventos */
+    .eventos-wrapper{
+      width:80%;
+      max-width:1920px;
+      margin:50px auto;
+      text-align:left;
+    }
+    .eventos-titulo{
+      font-size:100px;
+      font-weight:900;
+      color:#ff9000;
+      margin-bottom:10px;
+    }
+    .eventos-subtitulo{
+      font-size:40px;
+      color:#ddd;
+      margin-bottom:30px;
+    }
+
+    .eventos-container{
+      display:grid;
+      grid-template-columns:1fr 1fr; /* 2 por linha */
+      gap:20px;
+    }
+
+    .evento{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:#111;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 2px 6px rgba(0,0,0,0.5);
+    }
+    .evento .data{
+      background:#000;
+      color:#fff;
+      text-align:center;
+      padding:15px 25px;
+      font-size:32px;
+      font-weight:900;
+      line-height:1.2;
+    }
+    .evento .data span{
+      display:block;
+      font-size:14px;
+      color:#aaa;
+      font-weight:600;
+    }
+    .evento-info{
+      flex:1;
+      padding:0 20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .evento-info h3{
+      font-size:18px;
+      font-weight:700;
+      margin:0;
+    }
+    .evento-info span{
+      font-size:14px;
+      opacity:0.8;
+    }
+    .evento a{
+      background:#ff9000;
+      color:#fff;
+      font-weight:700;
+      text-decoration:none;
+      padding:10px 20px;
+      border-radius:6px;
+      font-size:15px;
+      margin-right:15px;
+      transition:background .3s;
+    }
+    .evento a:hover{background:#e57f00;}
+
+    /* Responsivo */
+    @media(max-width:800px){
+      .eventos-container{grid-template-columns:1fr;}
+      .eventos-titulo{font-size:60px;}
+      .eventos-subtitulo{font-size:24px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra fixa -->
+  <div class="topbar">
+    <img src="https://i.imgur.com/Tg6mZon.png" alt="Logo pequeno" class="logo-small" />
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="player">
+      <img src="https://i.imgur.com/4vCESDD.gif" alt="Tocando Agora" style="height:30px;" />
+      <audio id="radio-player" controls preload="none" crossorigin="anonymous">
+        <source src="https://jpdofunk3.com.br/stream/djoatt" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+      </audio>
+    </div>
+  </div>
+
+  <!-- Seção início -->
+  <div id="inicio" class="section">
+    <div class="logo-container">
+      <img src="https://i.imgur.com/EeOUegn.png" alt="Logo Principal" class="logo" />
+      <a href="#contato">
+        <img src="https://i.imgur.com/qM6PYSx.png" alt="Contato" class="logo-contact" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Seção Eventos -->
+  <div id="eventos" class="section">
+    <div class="eventos-wrapper">
+      <h2 class="eventos-titulo">EVENTOS</h2>
+      <p class="eventos-subtitulo">Saiba as datas e horários dos shows!</p>
+
+      <div class="eventos-container">
+        <div class="evento">
+          <div class="data">25 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">26 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">27 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">28 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">29 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">30 <span>Setembro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">01 <span>Outubro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+        <div class="evento">
+          <div class="data">02 <span>Outubro</span></div>
+          <div class="evento-info"><h3>STUDIO QATT</h3><span>ÀS 18:00</span></div>
+          <a href="https://go.imvu.com/chat/room-381678241-139/" target="_blank">ACESSAR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Próximas seções -->
+  <div id="galeria" class="section"></div>
+  <div id="rooms" class="section"></div>
+  <div id="contato" class="section"><h1>Contato</h1></div>
+
+  <script>
+    document.addEventListener('click', function(){
+      const radio = document.getElementById('radio-player');
+      if(radio && radio.paused){
+        radio.play().catch(err => console.log('Erro ao tentar tocar rádio:', err));
+      }
+    });
+  </script>
+</body>
+</html>
